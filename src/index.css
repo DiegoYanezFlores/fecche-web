@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Colors — "Río, selva y raíz" (identidad Chachi de Esmeraldas) */
+  --color-forest-950: #0e2419;
+  --color-forest-900: #1b4332;
+  --color-forest-800: #234f3b;
+  --color-forest-700: #2d6a4f;
+  --color-forest-600: #3a8562;
+  --color-forest-100: #e3efe8;
+  --color-forest-50: #f1f7f3;
+
+  --color-river-900: #12262f;
+  --color-river-800: #1b3a4b;
+  --color-river-700: #274f66;
+  --color-river-100: #e4edf1;
+
+  --color-achiote-700: #a13a0c;
+  --color-achiote-600: #c1440e;
+  --color-achiote-500: #d9581f;
+  --color-achiote-100: #fbe6da;
+
+  --color-jagua-900: #1a1a1a;
+
+  --color-sand-200: #e8dfc8;
+  --color-sand-100: #f1ebdd;
+  --color-bone-50: #faf9f6;
+
+  /* Typography */
+  --font-serif: 'Fraunces', 'Source Serif 4', ui-serif, Georgia, serif;
+  --font-sans: 'Inter', 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade-up: fade-up 0.6s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-forest-100);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bone-50);
+    color: var(--color-jagua-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-achiote-600);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    background: var(--color-forest-900);
+    color: white;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0 0 0.5rem 0;
+  }
+
+  .skip-link:focus {
+    left: 0;
+  }
+}
